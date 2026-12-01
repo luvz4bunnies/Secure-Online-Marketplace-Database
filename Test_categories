@@ -1,0 +1,13 @@
+Test	  Description	                                                     Expected
+1	      Seller edits own listing	                                       Allowed
+2	      Buyer places an order                                          	 Allowed
+3	      Buyer views own order                 	                         Allowed
+4	      Seller views required fulfillment information	                   Allowed
+5	      Message participant reads conversation	                         Allowed
+6	      Auditor reads approved audit evidence	                           Allowed
+7	      Seller edits another seller listing	                             Denied
+8	      Buyer reads another buyer order	                                 Denied
+9	      Unauthorized user reads messages	                               Denied
+10	    Support staff accesses unrelated case	                           Denied
+11	    Unapproved input changes SQL structure (SQL injection test)	     Denied
+12	    Application role alters an RLS policy	                           Denied
