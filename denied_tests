@@ -1,1 +1,38 @@
+--Test 7 Seller edits another seller listing:
+SET ROLE marketplace_seller;
 
+SELECT set_config(
+    'app.current_user_id',
+    '2',
+    false
+);
+
+UPDATE listings
+SET price = 2.99
+WHERE listing_id = 4;
+
+
+--Test 8 Buyer reads another buyer order:
+SET ROLE marketplace_buyer;
+
+SELECT set_config(
+    'app.current_user_id',
+    '1',
+    false
+);
+
+SELECT *
+FROM orders
+WHERE buyer_id = 5;
+
+
+--Test 9 Unauthorized user reads messages:
+
+
+--Test 10 Support staff accesses unrelated case:
+
+
+--Test 11 Unapproved input changes SQL structure (SQL injection test):
+
+
+--Test 12 Application role alters an RLS policy:
