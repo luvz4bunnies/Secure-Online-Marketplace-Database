@@ -257,8 +257,7 @@ Testing demonstrates:
 # Technologies Used
 
 - PostgreSQL
-- SQL
-- PL/pgSQL
+- Neon Database
 - Role-Based Access Control (RBAC)
 - Row-Level Security (RLS)
 
