@@ -53,7 +53,7 @@ This project implements a secure online marketplace database using PostgreSQL. T
 
 ## Database Structure
 
-### Core Tables
+### Tables
 
 | Table | Purpose |
 |---------|---------|
