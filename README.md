@@ -157,8 +157,7 @@ Recovery verification confirms that:
 ## Technologies Used
 
 - PostgreSQL
-- SQL
-- PL/pgSQL
+- Neon Database
 - Row-Level Security (RLS)
 - Role-Based Access Control (RBAC)
 
@@ -178,7 +177,4 @@ Recovery verification confirms that:
 ---
 
 ## Author
-
-SCIA 340 Final Project
-
-Secure Online Marketplace Database
+Vyk Jackson, Cosima Carey, Sj Mattheiss
