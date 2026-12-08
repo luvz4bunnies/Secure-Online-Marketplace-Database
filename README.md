@@ -4,7 +4,7 @@
 
 This document describes the security testing performed for the Secure Online Marketplace Database. Testing was conducted to validate role-based access controls, Row-Level Security (RLS) policies, auditing controls, and authorization boundaries. The project includes twelve representative security tests consisting of six authorized operations and six denied operations. Each test records the expected result, observed result, and overall outcome.
 
----
+
 
 # Authorized Tests
 
