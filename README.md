@@ -207,7 +207,7 @@ denied_tests.sql
 expected-results.pdf
 ```
 ---
----
+
 
 # Security Features
 
@@ -301,7 +301,7 @@ Permission denied or no rows displayed.
 ---
 
 
----
+
 
 # Synthetic Data
 
