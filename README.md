@@ -297,7 +297,7 @@ Expected Result:
 
 ```text
 Permission denied or no rows displayed.
-
+```
 ---
 
 
