@@ -379,18 +379,6 @@ Only placeholder values are used in configuration examples.
 
 ---
 
-# Final Release
-
-The final project submission is identified through:
-
-```text
-Final Commit:
-SCIA 340 Final Submission
-```
-
-
----
-
 # Technologies Used
 
 - PostgreSQL
@@ -415,3 +403,12 @@ This project demonstrates:
 - Backup and recovery planning
 - Database security testing
 - Secure database administration
+
+# Final Release
+
+The final project submission is identified through:
+
+```text
+Final Commit:
+SCIA 340 Final Submission
+```
