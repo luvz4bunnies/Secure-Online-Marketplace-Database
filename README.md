@@ -206,7 +206,7 @@ denied_tests.sql
 ```text
 expected-results.pdf
 ```
-
+---
 ---
 
 # Security Features
