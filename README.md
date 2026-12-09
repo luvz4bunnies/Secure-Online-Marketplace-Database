@@ -1,7 +1,7 @@
 # Secure Online Marketplace Database
 ## SCIA 340 Final Project
 
-### Author
+### Authors
 Vyk Jackson, Cosima Carey, Sj Mattheiss
 
 ---
