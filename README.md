@@ -1,25 +1,14 @@
 # Secure Online Marketplace Database
-### SCIA 340 Final Project
+## SCIA 340 Final Project
 
-## Project Overview
-
-This project implements a secure online marketplace database using PostgreSQL. The system supports buyers, sellers, support staff, administrators, auditors, and application services while enforcing security through role-based access control (RBAC), row-level security (RLS), auditing, monitoring, backup, and recovery controls.
-
-The database was designed according to security-first principles, ensuring users can only access information necessary for their responsibilities while maintaining accountability, integrity, and recoverability.
+### Author
+Vyk Jackson, Cosima Carey, Sj Mattheiss
 
 ---
 
-## Project Objectives
+# Project Overview
 
-The primary goals of this project are to:
-
-- Design a realistic online marketplace database.
-- Implement principle of least privilege access controls.
-- Protect sensitive information using row-level security.
-- Demonstrate secure database programming practices.
-- Monitor security-relevant activity through auditing.
-- Implement backup and recovery verification procedures.
-- Provide evidence that security controls operate as intended.
+This project implements a secure online marketplace database using PostgreSQL on the Neon cloud database platform. The system supports buyers, sellers, support staff, administrators, auditors, and application services while enforcing security through role-based access control (RBAC), row-level security (RLS), auditing, monitoring, and recovery procedures. The project demonstrates secure database design principles, including least-privilege authorization, transaction integrity, auditing, monitoring, backup verification, and recovery validation.
 
 ---
 
@@ -28,260 +17,401 @@ The primary goals of this project are to:
 ```text
 Secure-Online-Marketplace-Database
 │
-├── Source Code
-│   ├── SCIA SQL Statements.sql
-│   └── project-source-code
+├── .env.example
+├── .gitignore
 │
-├── Documentation
-│   ├── Project Report.pdf
+├── Source Code
+│   └── SCIA SQL Statements.sql
+│
+├── Seed-data
+│   └── seed_data.sql
+│
+├── Project-Report
+│   └── SCIA Final Project Report.pdf
 │
 ├── Presentation
 │   └── Project Presentation.pptx
 │
-├── tests
-│   ├── Authorized Tests
-│   ├── Denied Tests
+├── Tests
+│   ├── README.md
+│   ├── allowed_ests.sql
+│   ├── denied_tests.sql
+│   └── expected-Results.pdf
 │
 └── README.md
 ```
 
 ---
 
-# Database Features
+# Architecture
 
-## Marketplace Functionality
+The system follows a relational database architecture centered around marketplace operations and security controls.
 
-The database supports:
+## Core Marketplace Tables
 
-- User account registration
-- User profiles
-- Product categories
-- Marketplace listings
-- Order processing
-- Order item management
-- Payment tracking through synthetic references
-- Buyer-seller messaging
-- Product reviews
-- Customer support cases
+- users
+- profiles
+- categories
+- listings
+- orders
+- order_items
+- payment_tokens
+- messages
+- reviews
+- support_cases
 
----
+## Security and Monitoring Tables
 
-## Security Features
+- account_actions
+- audit_events
 
-### Role-Based Access Control (RBAC)
+## Security Architecture
 
-Database roles separate permissions according to business responsibilities:
+The database implements:
 
-- Buyer
-- Seller
-- Support Staff
-- Administrator
-- Auditor
-- Application Service
-- Database Owner
+- Role-Based Access Control (RBAC)
+- Principle of Least Privilege
+- Row-Level Security (RLS)
+- FORCE RLS enforcement
+- Permission auditing
+- Administrative accountability
+- Backup and recovery validation
 
-Separate login accounts inherit permissions through group roles, supporting centralized privilege management.
+## Role Structure
 
----
+### Group Roles
 
-### Principle of Least Privilege
+- marketplace_buyer
+- marketplace_seller
+- marketplace_support
+- marketplace_admin
+- marketplace_auditor
+- marketplace_app
+- marketplace_owner
 
-Permissions are granted only when required.
+### Login Roles
 
-Examples include:
-
-- Buyers can create orders but cannot modify listings.
-- Sellers can manage only their own listings.
-- Support staff can access assigned cases.
-- Auditors can review audit records.
-- Application accounts do not possess administrative privileges.
-
----
-
-### Row-Level Security (RLS)
-
-Row-Level Security protects sensitive information by restricting access to authorized records.
-
-Implemented protections include:
-
-- Buyers can only view their own orders.
-- Sellers can only update their own listings.
-- Message participants can only view their own conversations.
-- Support cases are restricted to reporting users, assigned staff, and approved reviewers.
-- Sellers can only view fulfillment information related to their own products.
-
-FORCE ROW LEVEL SECURITY is enabled to ensure table owners cannot bypass policy enforcement.
+- marketplace_app_login
+- marketplace_admin_login
+- marketplace_auditor_login
 
 ---
 
-### Secure Database Programming
+# Prerequisites
 
-The project demonstrates secure coding practices through:
+To run this project you will need:
 
-- Parameterized query examples
-- Input allowlisting
-- Error handling controls
-- Review authorization validation
-- Transaction management
-
-A trigger verifies that reviews can only be submitted after a completed purchase.
+- PostgreSQL 15+ or later
+- Neon PostgreSQL database instance
+- pgAdmin 4 or psql
+- GitHub account (for repository access)
 
 ---
 
-## Monitoring and Auditing
+# Setup Instructions
 
-Security-relevant activity is recorded through audit logging.
+## Step 1: Create a Neon Database
 
-Examples include:
+Create a PostgreSQL database in Neon.
 
-- Login successes
-- Login failures
-- Listing modifications
-- Order access events
-- Support case access
-- Reviewer activity
-- Administrative changes
-- Policy modifications
-- Backup operations
-- Recovery operations
-
-Audit queries provide security evidence for monitoring and compliance reviews.
+The project was developed and tested using Neon PostgreSQL.
 
 ---
 
-## Data Protection
+## Step 2: Configure Environment Variables
 
-Sensitive information is protected through:
+Create a local `.env` file using the provided `.env.example`.
 
-- Password hash storage
-- Security role separation
-- Restricted database permissions
-- Synthetic payment references
-- SSL connection verification
-- Privilege audits
+Example:
 
-The database intentionally avoids storing payment card information.
+```env
+DATABASE_URL=postgresql://USERNAME:PASSWORD@HOSTNAME.neon.tech/DATABASE_NAME?sslmode=require
 
----
+DB_HOST=HOSTNAME.neon.tech
+DB_PORT=5432
+DB_NAME=DATABASE_NAME
+DB_USER=USERNAME
+DB_PASSWORD=YOUR_PASSWORD
+```
 
-## Backup and Recovery
-
-Recovery controls demonstrate the ability to restore system functionality while preserving security controls.
-
-Recovery validation includes:
-
-- Backup creation evidence
-- Backup verification evidence
-- Restore verification evidence
-- Data integrity validation
-- Role restoration verification
-- Audit log preservation verification
+Never commit real credentials to GitHub.
 
 ---
 
-# Database Tables
+## Step 3: Execute Database Script
 
-| Table | Purpose |
-|---------|---------|
-| users | User accounts |
-| profiles | User profile information |
-| categories | Product categories |
-| listings | Marketplace listings |
-| orders | Customer orders |
-| order_items | Products within orders |
-| payment_tokens | Payment references |
-| messages | Buyer-seller communications |
-| reviews | Purchase-based reviews |
-| support_cases | Customer support and disputes |
-| account_actions | Administrative activity |
-| audit_events | Security monitoring and audit logging |
+Run:
+
+```text
+Source Code/SCIA SQL Statements.sql
+```
+
+This script creates:
+
+- Tables
+- Constraints
+- Indexes
+- Roles
+- Grants
+- Functions
+- Triggers
+- Row-Level Security Policies
+- Monitoring Controls
+- Recovery Verification Controls
 
 ---
 
-# Security Controls Implemented
+## Step 4: Load Synthetic Data
+
+Run:
+
+```text
+Source Code/seed_data.sql
+```
+
+The supplied seed data contains only synthetic records and no real personal or payment information.
+
+---
+
+# Execution Instructions
+
+Execute project files in the following order:
+
+### 1. Database Setup
+
+```text
+SCIA SQL Statements.sql
+```
+
+### 2. Synthetic Data
+
+```text
+seed_data.sql
+```
+
+### 3. Authorized Tests
+
+```text
+allowed_tests.sql
+```
+
+### 4. Denied Tests
+
+```text
+denied_tests.sql
+```
+
+### 5. Compare Results
+
+```text
+expected-results.pdf
+```
+
+---
+
+# Security Features
 
 ## Authentication and Authorization
 
 - Role-based permissions
-- Login role separation
-- Permission inheritance
-- Ownership controls
+- Login and NOLOGIN role separation
+- Ownership separation
 - Default privilege management
+- PUBLIC permission revocation
 
-## Confidentiality
+## Data Protection
 
-- Row-Level Security
-- Least-privilege permissions
-- Restricted support case access
-- Protected message visibility
+- Password hash storage
+- Synthetic payment references
+- SSL verification checks
+- Least-privilege access controls
 
-## Integrity
+## Row-Level Security
 
-- Constraints
+Implemented protections include:
+
+- Buyers can only view their own orders
+- Sellers can only manage their own listings
+- Sellers can only view fulfillment information related to their own products
+- Message participants can only view their own conversations
+- Support cases are restricted to reporting users, assigned staff, and approved reviewers
+
+FORCE ROW LEVEL SECURITY is enabled on protected tables.
+
+## Integrity Controls
+
+- Primary keys
 - Foreign keys
-- Validation triggers
+- UNIQUE constraints
+- CHECK constraints
 - Transaction controls
-- Review authorization verification
+- Review validation trigger
+- Order total validation trigger
 
-## Accountability
+## Secure Programming Controls
 
-- Audit logs
-- Administrative action tracking
-- Policy-change monitoring
-- Reviewer access monitoring
-
-## Availability
-
-- Backup procedures
-- Recovery validation
-- Recovery evidence
-- Operational verification queries
+- Parameterized queries
+- Input allowlisting
+- Controlled error handling
+- Purchase verification controls
+- Transaction rollbacks
 
 ---
 
-# Testing
+# Testing Instructions
 
-The project includes testing for both authorized and unauthorized access.
+The project contains both authorized and denied security tests.
 
-Testing demonstrates:
+## Authorized Tests
 
-- Authorized user actions succeed.
-- Unauthorized user actions are denied.
-- Row-Level Security functions correctly.
-- Role permissions operate as intended.
-- Monitoring controls record activity.
-- Recovery procedures preserve security controls.
+Tests include:
+
+-	Seller edits own listing	
+-	Buyer places an order	
+-	Buyer views own order	
+-	Seller views required fulfillment information	
+-	Message participant reads conversation	
+-	Auditor reads approved audit evidence	
+
+
+Expected Result:
+
+```text
+Displayed or updated rows
+```
+
+---
+
+## Denied Tests
+
+Tests include:
+
+-	Seller edits another seller listing	
+-	Buyer reads another buyer order	
+-	Unauthorized user reads messages	
+-	Support staff accesses unrelated case	
+-	Unapproved input changes SQL structure (SQL injection test)	
+-	Application role alters an RLS policy	
+
+Expected Result:
+
+```text
+Permission denied or no rows displayed.
+
+---
+
+
+---
+
+# Synthetic Data
+
+The project includes:
+
+```text
+Seed-Data/seed_data.sql
+```
+
+This script generates:
+
+- Marketplace users
+- User profiles
+- Product listings
+- Orders
+- Order items
+- Messages
+- Reviews
+- Support cases
+- Audit records
+
+No real customer, payment, or confidential data is included.
+
+---
+
+# Monitoring and Auditing
+
+Security-relevant activity is recorded through:
+
+- LOGIN_SUCCESS
+- LOGIN_FAILURE
+- ORDER_VIEW
+- SUPPORT_CASE_ACCESS
+- CASE_REVIEW
+- ROLE_CHANGE
+- POLICY_CHANGE
+- BACKUP_CREATED
+- BACKUP_VERIFIED
+- BACKUP_RESTORED
+
+Monitoring queries are included within the source code.
+
+---
+
+# Backup and Recovery
+
+The project demonstrates:
+
+- Backup creation logging
+- Backup verification logging
+- Restore verification logging
+- Recovery validation queries
+- Security configuration verification
+- Audit log preservation validation
+
+---
+
+# Repository Security Requirements
+
+The repository contains:
+
+- `.gitignore`
+- `.env.example`
+
+The repository does not contain:
+
+- Passwords
+- API keys
+- Private keys
+- Connection strings with real credentials
+- Real payment information
+- Confidential records
+
+Only placeholder values are used in configuration examples.
+
+---
+
+# Final Release
+
+The final project submission is identified through:
+
+```text
+Final Commit:
+SCIA 340 Final Submission
+```
+
 
 ---
 
 # Technologies Used
 
 - PostgreSQL
-- Neon Database
-- Role-Based Access Control (RBAC)
+- Neon PostgreSQL
+- SQL
+- PL/pgSQL
+- GitHub
 - Row-Level Security (RLS)
+- Role-Based Access Control (RBAC)
 
 ---
 
 # Learning Outcomes
 
-This project demonstrates practical experience with:
+This project demonstrates:
 
-- Secure database design
-- PostgreSQL security architecture
-- Role management
-- Privilege management
-- Row-Level Security policies
-- Monitoring and auditing
+- Secure relational database design
+- PostgreSQL access control implementation
+- Least-privilege authorization
+- Row-Level Security policy development
+- Auditing and monitoring controls
 - Backup and recovery planning
 - Database security testing
-
----
-
-# Author
-
-Vyktorya
-
-SCIA 340 - Database Security Final Project
-
-Secure Online Marketplace Database
+- Secure database administration
